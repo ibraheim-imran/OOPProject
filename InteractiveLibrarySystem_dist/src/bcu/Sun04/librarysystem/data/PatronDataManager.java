@@ -30,8 +30,9 @@ public class PatronDataManager implements DataManager {
     				int id = Integer.parseInt(properties[0]);
     				String name = properties[1];
     				String phone = properties[2];
+    				String email = properties[3];   // 5.2 - fizzah 03 december (update file loading)
     				
-    				Patron patron = new Patron(id, name, phone);
+    				Patron patron = new Patron(id, name, phone, email);
     				library.addPatron(patron);
     				
     			} catch (NumberFormatException ex) {
@@ -50,6 +51,7 @@ public class PatronDataManager implements DataManager {
     			out.print(patron.getId() + SEPARATOR);
     			out.print(patron.getName() + SEPARATOR);
     			out.print(patron.getPhone() + SEPARATOR);
+    			out.print(patron.getEmail() + SEPARATOR);     // 5.2 - fizzah 03 december (update file saving)
     			out.println();
     			
     		}

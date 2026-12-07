@@ -11,11 +11,13 @@ public class AddBook implements  Command {
     private final String title;
     private final String author;
     private final String publicationYear;
+    private final String publisher;  // 5.1 - fizzah 03 december (update and making changes)
 
-    public AddBook(String title, String author, String publicationYear) {
+    public AddBook(String title, String author, String publicationYear, String publisher) {
         this.title = title;
         this.author = author;
         this.publicationYear = publicationYear;
+        this.publisher = publisher;
     }
     
     @Override
@@ -25,7 +27,7 @@ public class AddBook implements  Command {
     		int lastIndex = library.getBooks().size() - 1;
             maxId = library.getBooks().get(lastIndex).getId();
     	}
-        Book book = new Book(++maxId, title, author, publicationYear);
+        Book book = new Book(++maxId, title, author, publicationYear, publisher);
         library.addBook(book);
         System.out.println("Book #" + book.getId() + " added.");
     }

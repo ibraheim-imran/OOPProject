@@ -12,17 +12,19 @@ public class Patron {
     private String name;
     private String phone;
     private final List<Book> books = new ArrayList<>();
+    private String email;  // 5.2 - fizzah 03 december (add property and update constructor)
     
     // TODO: implement constructor here-4.1- ibraheim completed this 25th nov
     
-    public Patron(int id, String name, String phone) {
+    public Patron(int id, String name, String phone, String email) {
     	this.id = id;
     	this.name = name;
     	this.phone = phone;
+    	this.email = email;
     	
     }
     
-    public String getName() {
+    public String getName() { 
     	return name;
     }
     
@@ -38,12 +40,16 @@ public class Patron {
     	return id;
     }
     
+    public String getEmail() {  // 5.2 - fizzah 03 december (add getter for email)
+    		return email;
+    }
+    
     public String getDetailsShort() { //4.3 ibraheim 25th nov
-    	return "Patron: " + id + " - " + name;
+    	return "Patron  " + id + " - " + name;
     }
     
     public String getDetailsLong() {
-    	return "Patron: " + id + "\nName: " + name + "\nPhone: " + phone;
+    	return "Patron  " + id + "\nName: " + name + "\nPhone: " + phone + "\nEmail: " + email;
     }
     
     public void borrowBook(Book book, LocalDate dueDate) throws LibraryException {

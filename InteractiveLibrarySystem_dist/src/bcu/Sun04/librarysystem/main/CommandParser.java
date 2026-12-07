@@ -33,8 +33,10 @@ public class CommandParser {
                 String author = br.readLine();
                 System.out.print("Publication Year: ");
                 String publicationYear = br.readLine();
+                System.out.print("Publisher: ");   // 5.1 - fizzah 03 december (update made)
+                String publisher = br.readLine();
                 
-                return new AddBook(title, author, publicationYear);
+                return new AddBook(title, author, publicationYear, publisher);
             } else if (cmd.equals("addpatron")) {
                 
             	BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
@@ -44,7 +46,10 @@ public class CommandParser {
             	System.out.print("Phone: ");
             	String phone = br.readLine();
             	
-            	return new AddPatron(name, phone);
+            	System.out.print("Email: ");
+            	String email = br.readLine();   // 5.2 - fizzah 03 december (update made)
+            	
+            	return new AddPatron(name, phone, email);
             	
             } else if (cmd.equals("loadgui")) {
                 return new LoadGUI();

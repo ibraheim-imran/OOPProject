@@ -10,14 +10,16 @@ public class Book {
     private String title;
     private String author;
     private String publicationYear;
+    private String publisher;    // 5.1 - fizzah 03 december (add property and update constructor)
 
     private Loan loan;
 
-    public Book(int id, String title, String author, String publicationYear) {
+    public Book(int id, String title, String author, String publicationYear, String publisher) {
         this.id = id;
         this.title = title;
         this.author = author;
         this.publicationYear = publicationYear;
+        this.publisher = publisher;
     }
 
     public int getId() {
@@ -51,6 +53,14 @@ public class Book {
     public void setPublicationYear(String publicationYear) {
         this.publicationYear = publicationYear;
     }
+    
+    public String getPublisher() {  // 5.1 - fizzah 03 december (add getter and setter for new property)
+		return publisher;
+    }
+    
+    public void setPublisher(String publisher) {
+    		this.publisher = publisher;
+    }
 	
     public String getDetailsShort() {
         return "Book #" + id + " - " + title;
@@ -59,7 +69,7 @@ public class Book {
     public String getDetailsLong() {
         // TODO: implementation here- 4.2- ibraheim 25th nov
     	
-        return "Book ID: " + id + "\nTitle: " + title + "\nAuthor: " + author + "\nPublication Year: " + publicationYear ;
+        return "Book ID #" + id + "\nTitle: " + title + "\nAuthor: " + author + "\nPublication Year: " + publicationYear + "\nPublisher: " + publisher ;
     }
     
     public boolean isOnLoan() {
@@ -91,4 +101,5 @@ public class Book {
     public void returnToLibrary() {
         loan = null;
     }
+    
 }
