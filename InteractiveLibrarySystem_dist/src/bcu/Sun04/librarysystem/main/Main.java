@@ -26,12 +26,21 @@ public class Main {
 
             try {
                 Command command = CommandParser.parse(line);
-                command.execute(library, LocalDate.now());                
+                command.execute(library, LocalDate.now());  
+                if (command.modifiesData() == true){
+                	 LibraryData.store(library);
+                }
             } catch (LibraryException ex) {
                 System.out.println(ex.getMessage());
             }
+            catch (IOException ex) {
+            	System.out.println(ex.getMessage() + " ... Rollback Initiated");
+            	library = LibraryData.load();//henry 14th december
+            	System.out.println("Books/Patrons successfully added");
+            }
         }
-        LibraryData.store(library);
+        
+       
         System.exit(0);
     }
 }

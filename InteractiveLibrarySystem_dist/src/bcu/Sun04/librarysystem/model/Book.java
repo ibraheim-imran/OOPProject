@@ -75,19 +75,27 @@ public class Book {
     public boolean isOnLoan() {
         return (loan != null);
     }
-    
+  //ai used to explain task Henry 10th dec
     public String getStatus() {
-        // TODO: implementation here
-        return null;
+    	//implementation here Henry 10th dec
+    	
+        if (loan == null) {
+        	return ("Avaliable");	
+        }
+        else {
+        	return ("On loan");
+        	
+        }
     }
 
     public LocalDate getDueDate() {
-        // TODO: implementation here
-        return null;
+        // implementation here Henry 10th dec
+    	return loan.getDueDate();
     }
     
     public void setDueDate(LocalDate dueDate) throws LibraryException {
-        // TODO: implementation here
+    	//implementation here Henry 10th dec
+        loan.setDueDate(dueDate);
     }
 
     public Loan getLoan() {
@@ -101,5 +109,6 @@ public class Book {
     public void returnToLibrary() {
         loan = null;
     }
+
     
 }

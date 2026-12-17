@@ -17,6 +17,11 @@ public class BorrowBook implements Command {
 		this.bookID = bookID;
 	}
 	
+	 @Override
+	    public boolean modifiesData(){
+	    	return true;
+	    }
+	
 	@Override
     public void execute(Library library, LocalDate currentDate) throws LibraryException {
 

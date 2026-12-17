@@ -17,6 +17,11 @@ public class AddPatron implements Command {
         this.phone = phone;
         this.email = email;
     }
+    
+    @Override
+    public boolean modifiesData(){
+    	return true;
+    }
 
     @Override
     public void execute(Library library, LocalDate currentDate) throws LibraryException {
@@ -32,7 +37,6 @@ public class AddPatron implements Command {
     	
     	library.addPatron(patron);
     	
-    	System.out.println("Patron -" + patron.getId() + " added.");
     }
 }
  

@@ -20,6 +20,11 @@ public class RenewBook implements Command{
 		
 	}
 	
+	 @Override
+	    public boolean modifiesData(){
+	    	return true;
+	    }
+	
 	@Override
 	public void execute(Library library, LocalDate currentDate) throws LibraryException {
 		Patron patron = library.getPatronByID(patronID);

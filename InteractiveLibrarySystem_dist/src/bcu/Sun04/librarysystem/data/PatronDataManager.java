@@ -34,7 +34,7 @@ public class PatronDataManager implements DataManager {
     				
     				Patron patron = new Patron(id, name, phone, email);
     				library.addPatron(patron);
-    				
+
     			} catch (NumberFormatException ex) {
     				throw new LibraryException("Unable to parse patron id " + properties[0] + " on line " + line_idx + "\nError: " + ex);
     			}

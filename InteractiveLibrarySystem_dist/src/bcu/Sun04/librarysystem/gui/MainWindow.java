@@ -2,7 +2,14 @@ package bcu.Sun04.librarysystem.gui;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+import java.io.IOException;
 import java.util.List;
+
+import javax.swing.AbstractButton;
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
@@ -10,9 +17,15 @@ import javax.swing.JMenuItem;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.UIManager;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableModel;
 
+import bcu.Sun04.librarysystem.data.LibraryData;
+import bcu.Sun04.librarysystem.main.LibraryException;
 import bcu.Sun04.librarysystem.model.Book;
 import bcu.Sun04.librarysystem.model.Library;
+import bcu.Sun04.librarysystem.model.Loan;
+import bcu.Sun04.librarysystem.model.Patron;
 
 public class MainWindow extends JFrame implements ActionListener {
 
@@ -35,8 +48,12 @@ public class MainWindow extends JFrame implements ActionListener {
 
     private Library library;
 
-    public MainWindow(Library library) {
 
+    public MainWindow(Library library) {
+    	
+   
+
+   
         initialize();
         this.library = library;
     } 
@@ -44,6 +61,7 @@ public class MainWindow extends JFrame implements ActionListener {
     public Library getLibrary() {
         return library;
     }
+   
 
     /**
      * Initialize the contents of the frame.
@@ -115,16 +133,16 @@ public class MainWindow extends JFrame implements ActionListener {
     }	
 
 /* Uncomment the following code to run the GUI version directly from the IDE */
-//    public static void main(String[] args) throws IOException, LibraryException {
-//        Library library = LibraryData.load();
-//        new MainWindow(library);			
-//    }
+ 
+    public static void main(String[] args) throws IOException, LibraryException {
+    	Library library = LibraryData.load();
+    	new MainWindow(library);			
+   }
 
 
 
     @Override
     public void actionPerformed(ActionEvent ae) {
-
         if (ae.getSource() == adminExit) {
             System.exit(0);
         } else if (ae.getSource() == booksView) {
@@ -134,6 +152,7 @@ public class MainWindow extends JFrame implements ActionListener {
             new AddBookWindow(this);
             
         } else if (ae.getSource() == booksDel) {
+        	
             
             
         } else if (ae.getSource() == booksIssue) {
@@ -143,17 +162,20 @@ public class MainWindow extends JFrame implements ActionListener {
             
             
         } else if (ae.getSource() == memView) {
+        	//henry 10th december
+        	displayPatrons();
             
             
         } else if (ae.getSource() == memAdd) {
+        	//henry 10th december
+        	new AddPatronWindow(this);
             
             
         } else if (ae.getSource() == memDel) {
             
-            
         }
     }
-
+    
     public void displayBooks() {
         List<Book> booksList = library.getBooks();
         // headers for the table
@@ -166,11 +188,97 @@ public class MainWindow extends JFrame implements ActionListener {
             data[i][1] = book.getAuthor();
             data[i][2] = book.getPublicationYear();
             data[i][3] = book.getStatus();
+   
         }
-
-        JTable table = new JTable(data, columns);
+        JTable table = new JTable(data, columns) {
+        //implementation Henry 11th December 6.1 (ai used to help figure out what to do for task and needs declaring)
+        //this code was tested with code which is now commented in LibraryData.java
+        @Override
+        //table set to read only 
+        public boolean isCellEditable(int row, int column) {
+        	return false;
+        }};
         this.getContentPane().removeAll();
         this.getContentPane().add(new JScrollPane(table));
         this.revalidate();
-    }	
-}
+        
+        table.addMouseListener(new MouseAdapter() {
+        	@Override
+        	public void mouseClicked(MouseEvent e) {
+        		//ensure only works if double click (table had to be set to read only for this)
+        		if (e.getClickCount() <= 2) {
+        			//find out which row was clicked
+        			int row = table.getSelectedRow();
+        			if (row == -1) {
+        				return;
+        				}
+        			//find out which book was selected
+        			int rowData = table.convertRowIndexToModel(row);
+        			Book selectedBook = booksList.get(rowData);
+        			//find out if the book is on a loan
+        			if (selectedBook.isOnLoan()) {
+        				System.out.println(selectedBook.getStatus());
+        				//find the patron this book is loaned to
+        				Loan currentloan = selectedBook.getLoan();
+        				Patron currentPatron = currentloan.getPatron();
+        				//ai helped with finding first parameter
+        				new PatronDataWindow(MainWindow.this, currentPatron);
+        				}
+        			else System.out.println(selectedBook.getStatus());
+        		  
+        	}}
+        });
+       
+        	}
+
+    //implementation Henry 10th December 6.2
+    public void displayPatrons() {
+    	List<Patron> patronsList = library.getPatrons();
+        // headers for the table
+        String[] columns = new String[]{"Name", "Phone", "Loaned Books", "Id"};
+
+        Object[][] data = new Object[patronsList.size()][4];
+        for (int i = 0; i < patronsList.size(); i++) {
+            Patron patron = patronsList.get(i);
+            List<Book> countablelist = patron.getBooks();
+            data[i][0] = patron.getName();
+            data[i][1] = patron.getPhone();
+            data[i][2] = countablelist.size();
+            data[i][3] = patron.getId();
+        }
+
+        JTable table = new JTable(data, columns) {
+        @Override 
+        public boolean isCellEditable(int row, int column) {
+        	return false;
+        }};
+        this.getContentPane().removeAll();
+        this.getContentPane().add(new JScrollPane(table));
+        this.revalidate();
+      //implementation Henry 12th December 6.3
+        
+        table.addMouseListener(new MouseAdapter() {
+        	@Override
+        	public void mouseClicked(MouseEvent e) {
+        		//only works if double click
+        		if (e.getClickCount() <= 2) {
+        			//find out which row was clicked
+        			int row = table.getSelectedRow();
+        			if (row == -1) {
+        				return;
+        				}
+        			//find out which patron was selected
+        			int rowData = table.convertRowIndexToModel(row);
+        			Patron selectedPatron = patronsList.get(rowData);
+        			List <Book>patronBooks = selectedPatron.getBooks();
+        			new BookDataWindow(MainWindow.this, patronBooks);
+        		
+        				}
+      
+        		  
+        	}
+        });
+        
+        
+    }}
+   

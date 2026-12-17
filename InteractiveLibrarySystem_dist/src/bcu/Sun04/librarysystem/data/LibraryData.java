@@ -1,7 +1,10 @@
 package bcu.Sun04.librarysystem.data;
 
 import bcu.Sun04.librarysystem.main.LibraryException;
+import bcu.Sun04.librarysystem.model.Book;
 import bcu.Sun04.librarysystem.model.Library;
+import bcu.Sun04.librarysystem.model.Patron;
+import java.time.*;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -15,10 +18,9 @@ public class LibraryData {
     static {
         dataManagers.add(new BookDataManager());
         
-        /* Uncomment the two lines below when the implementation of their 
-        loadData() and storeData() methods is complete */
-        // dataManagers.add(new PatronDataManager());
-        // dataManagers.add(new LoanDataManager());
+    
+        dataManagers.add(new PatronDataManager());
+        dataManagers.add(new LoanDataManager());
     }
     
     public static Library load() throws LibraryException, IOException {
