@@ -1,12 +1,14 @@
 package bcu.Sun04.librarysystem.gui;
 
 import java.awt.event.ActionEvent;
+
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.io.IOException;
 import java.util.List;
+import java.util.ArrayList;
 
 import javax.swing.AbstractButton;
 import javax.swing.JButton;
@@ -177,7 +179,13 @@ public class MainWindow extends JFrame implements ActionListener {
     }
     
     public void displayBooks() {
-        List<Book> booksList = library.getBooks();
+        List<Book> booksList = new ArrayList<>();
+        
+        for (Book book : library.getBooks()) {
+        	if (!book.isDeleted()) {
+        		booksList.add(book);
+        	}
+        }
         // headers for the table
         String[] columns = new String[]{"Title", "Author", "Pub Date", "Status"};
 

@@ -13,6 +13,7 @@ public class Book {
     private String publisher;    // 5.1 - fizzah 03 december (add property and update constructor)
 
     private Loan loan;
+    private boolean deleted = false; //7.1 - ibraheim 17 december
 
     public Book(int id, String title, String author, String publicationYear, String publisher) {
         this.id = id;
@@ -110,5 +111,12 @@ public class Book {
         loan = null;
     }
 
+    public boolean isDeleted() {
+    	return deleted;
+    }
+    
+    public void setDeleted(boolean deleted) {
+    	this.deleted = deleted;
+    }
     
 }

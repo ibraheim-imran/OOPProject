@@ -1,10 +1,12 @@
 package bcu.Sun04.librarysystem.main;
 
 import bcu.Sun04.librarysystem.commands.ListPatrons; //ibraheim added these imports 
+
 import bcu.Sun04.librarysystem.commands.AddPatron;
 import bcu.Sun04.librarysystem.commands.BorrowBook;
 import bcu.Sun04.librarysystem.commands.ReturnBook;
 import bcu.Sun04.librarysystem.commands.RenewBook;
+import bcu.Sun04.librarysystem.commands.DeletePatron;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -16,6 +18,7 @@ import bcu.Sun04.librarysystem.commands.Command;
 import bcu.Sun04.librarysystem.commands.Help;
 import bcu.Sun04.librarysystem.commands.ListBooks;
 import bcu.Sun04.librarysystem.commands.LoadGUI;
+import bcu.Sun04.librarysystem.commands.DeleteBook;
 
 public class CommandParser {
     
@@ -68,7 +71,12 @@ public class CommandParser {
                     
                 } else if (cmd.equals("showpatron")) {
                     
+                } else if (cmd.equals("deletebook")) {
+                	return new DeleteBook(id);
+                } else if (cmd.equals("deletepatron")) {
+                	return new DeletePatron(id);
                 }
+                
             } else if (parts.length == 3) {
                 int patronID = Integer.parseInt(parts[1]);
                 int bookID = Integer.parseInt(parts[2]);
