@@ -13,6 +13,8 @@ public class Patron {
     private String phone;
     private final List<Book> books = new ArrayList<>();
     private String email;  // 5.2 - fizzah 03 december (add property and update constructor)
+    private int maxBooks = 2;  // 7.3 - fizzah (21 december)
+    
     
     private boolean deleted = false; //7.2 ibraheim 17 december
     
@@ -65,6 +67,12 @@ public class Patron {
     	
     	book.setLoan(loan);
     	addBook(book);
+    }
+    
+    public void limitBooks() throws LibraryException{   // 7.3 // fizzah (21 december)
+    		if (books.size() >= maxBook) {
+    			throw new LibraryException("Patron has reached the maximum limit. ");
+    		}
     }
 
     public void renewBook(Book book, LocalDate dueDate) throws LibraryException {

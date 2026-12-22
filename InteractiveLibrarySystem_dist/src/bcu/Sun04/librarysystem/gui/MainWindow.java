@@ -155,7 +155,31 @@ public class MainWindow extends JFrame implements ActionListener {
             
         } else if (ae.getSource() == booksDel) {
         	
-            
+        		String input = JOptionPane.InputDialog(   // 7.4 - fizzahm(21 december)
+        				this, "Enter the ID of the book you want to delete: ");
+        		
+        		if (input == null) {
+        			return;
+        		}
+        		
+        		try {
+        			int id = Integer.parseInt(input.trim());
+        			
+        			library.deleteBook(id);
+        			JOptionPane.showMessageDialog(
+        					this, "Book has been deleted sucessfully");
+        			displayBooks();
+        			
+        		} catch (NumberFormatException ex) {
+        			JOptionPane.showMessageDialog(
+        					this, "please enter a valid book ID");
+        		} catch (LibraryException ex) {
+        			JOptionPane.showMessageDialog(
+        					this, ex.getMessage())
+        		}
+        				
+        		
+        				
             
         } else if (ae.getSource() == booksIssue) {
             
@@ -174,6 +198,32 @@ public class MainWindow extends JFrame implements ActionListener {
             
             
         } else if (ae.getSource() == memDel) {
+        		String input = JOptionPane.showInputDialog(    // 7.4 fizzah (21 december)
+        				this, "Enter the id of the patron you want to delete: ");
+        		
+        		if (input == null) {
+        			return;
+        		}
+        		
+        		try {
+        			int id = Integer.pareseInt(input.trim());
+        			
+        			library.deletePatron(id);
+        			
+        			JOptionPane.showMessageDialog(
+        					this, "the patron has been deleteed sucessfully");
+        			
+        			displayPatrons();
+        		} catch (NumberFormatException ex) {
+        			
+        			JOptionPane.showMessageDialog(
+        					this, "Please enter a valid patron ID");
+        			
+        		} catch (LibraryException ex) {
+        			
+        			JOptionPane.showMessageDialog(
+        					this, ex.getMessage());
+        		}
             
         }
     }

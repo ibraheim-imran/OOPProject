@@ -55,5 +55,30 @@ public class Library {
     	}
     	patrons.put(patron.getId(), patron);
     }
+    
+    
+    public void deleteBook(int id) throws LibraryException{   //7.4 - fizzah (21 december)
+    		Book book = getBookByID(id);
+    		
+    		if (book.isDeleted()) {
+    			throw new LibraryException("The book has aready been delted.")
+    		}
+    		
+    		if (book.isOnLoan()) {
+    			throw new LibraryExpection("you cannot delete this book its on loan.")
+    		}
+    		
+    		book.setDeleted(true)
+    }
+    
+    public void deletePatron(int id) throws LibraryExpection{    //7.4 fizzah (21 december)
+    		Patron patron = getPatronByID(id);
+    		
+    		if (!patron.getBooks().isEmpty()) {
+    			throw new LibraryExcpetion(
+    					"You cannot delete a patron who currently has borrowed a book");
+    		}
+    		patrons.remove(id);
+    }
 }
  
