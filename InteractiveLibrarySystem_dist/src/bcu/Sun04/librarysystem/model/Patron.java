@@ -70,7 +70,7 @@ public class Patron {
     }
     
     public void limitBooks() throws LibraryException{   // 7.3 // fizzah (21 december)
-    		if (books.size() >= maxBook) {
+    		if (books.size() >= maxBooks) {
     			throw new LibraryException("Patron has reached the maximum limit. ");
     		}
     }

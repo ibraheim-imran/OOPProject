@@ -21,6 +21,7 @@ import javax.swing.JTable;
 import javax.swing.UIManager;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
+import javax.swing.JOptionPane;
 
 import bcu.Sun04.librarysystem.data.LibraryData;
 import bcu.Sun04.librarysystem.main.LibraryException;
@@ -155,7 +156,7 @@ public class MainWindow extends JFrame implements ActionListener {
             
         } else if (ae.getSource() == booksDel) {
         	
-        		String input = JOptionPane.InputDialog(   // 7.4 - fizzahm(21 december)
+        		String input = JOptionPane.showInputDialog(   // 7.4 - fizzahm(21 december)
         				this, "Enter the ID of the book you want to delete: ");
         		
         		if (input == null) {
@@ -175,7 +176,7 @@ public class MainWindow extends JFrame implements ActionListener {
         					this, "please enter a valid book ID");
         		} catch (LibraryException ex) {
         			JOptionPane.showMessageDialog(
-        					this, ex.getMessage())
+        					this, ex.getMessage());
         		}
         				
         		
@@ -206,7 +207,7 @@ public class MainWindow extends JFrame implements ActionListener {
         		}
         		
         		try {
-        			int id = Integer.pareseInt(input.trim());
+        			int id = Integer.parseInt(input.trim());
         			
         			library.deletePatron(id);
         			
