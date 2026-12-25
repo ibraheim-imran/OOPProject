@@ -11,6 +11,8 @@ public class Patron {
     private int id;
     private String name;
     private String phone;
+    //8.1 -ibraheim 25th dec -- This stores all loans belonging to a patron
+    private final List<Loan> loanHistory = new ArrayList<>();
     private final List<Book> books = new ArrayList<>();
     private String email;  // 5.2 - fizzah 03 december (add property and update constructor)
     private int maxBooks = 2;  // 7.3 - fizzah (21 december)
@@ -56,6 +58,10 @@ public class Patron {
     	return "Patron  " + id + "\nName: " + name + "\nPhone: " + phone + "\nEmail: " + email;
     }
     
+    public List<Loan> getLoanHistory() {
+    	return new ArrayList<>(loanHistory);
+    }
+    
     public void borrowBook(Book book, LocalDate dueDate) throws LibraryException {
         // TODO: implementation here-4.5 ibraheim 25th nov
     	if (book.isOnLoan()) {
@@ -66,6 +72,7 @@ public class Patron {
     	Loan loan = new Loan(this, book, startDate, dueDate);
     	
     	book.setLoan(loan);
+    	loanHistory.add(loan);
     	addBook(book);
     }
     
@@ -95,6 +102,10 @@ public class Patron {
     		throw new LibraryException("This patron has not borrowed this book.");
     		
     	}
+    	//8.1 ibraheim 25th dec -- this just gets the date when the book was returned and records it
+    	Loan loan = book.getLoan();
+    	loan.setReturnDate(LocalDate.now());
+    	
     	books.remove(book);
     	book.returnToLibrary();
     }
@@ -124,6 +135,11 @@ public class Patron {
     
     public void setDeleted(boolean deleted) {
     	this.deleted = deleted;
+    }
+    
+    //8.1 ibraheim 25th dec -- this adds saved loans to a patrons history
+    public void addLoanHistory(Loan loan) {
+    	loanHistory.add(loan);
     }
 }
  

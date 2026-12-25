@@ -7,6 +7,7 @@ import bcu.Sun04.librarysystem.commands.BorrowBook;
 import bcu.Sun04.librarysystem.commands.ReturnBook;
 import bcu.Sun04.librarysystem.commands.RenewBook;
 import bcu.Sun04.librarysystem.commands.DeletePatron;
+import bcu.Sun04.librarysystem.commands.LoanHistory;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -75,6 +76,8 @@ public class CommandParser {
                 	return new DeleteBook(id);
                 } else if (cmd.equals("deletepatron")) {
                 	return new DeletePatron(id);
+                } else if (cmd.equals("loanhistory")) {
+                	return new LoanHistory(id);
                 }
                 
             } else if (parts.length == 3) {

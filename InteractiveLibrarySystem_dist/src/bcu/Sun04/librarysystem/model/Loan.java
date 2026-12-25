@@ -8,6 +8,7 @@ public class Loan {
     private Book book;
     private LocalDate startDate;
     private LocalDate dueDate;
+    private LocalDate returnDate;
 
     public Loan(Patron patron, Book book, LocalDate startDate, LocalDate dueDate) {
         // TODO: implementation here-4.5-ibraheim 25th nov
@@ -37,6 +38,16 @@ public class Loan {
     
     public void setDueDate(LocalDate dueDate) {
     	this.dueDate = dueDate;
+    }
+    
+    //8.1 ibraheim 25th dec
+    
+    public LocalDate getReturnDate() {
+    	return returnDate;
+    }
+    
+    public void setReturnDate(LocalDate returnDate) {
+    	this.returnDate = returnDate;
     }
     
 }

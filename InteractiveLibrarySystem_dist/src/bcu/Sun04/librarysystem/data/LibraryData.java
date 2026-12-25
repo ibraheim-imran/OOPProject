@@ -21,6 +21,7 @@ public class LibraryData {
     
         dataManagers.add(new PatronDataManager());
         dataManagers.add(new LoanDataManager());
+        dataManagers.add(new LoanHistoryDataManager());
     }
     
     public static Library load() throws LibraryException, IOException {

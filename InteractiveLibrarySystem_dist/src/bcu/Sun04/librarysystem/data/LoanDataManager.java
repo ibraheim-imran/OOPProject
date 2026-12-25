@@ -40,7 +40,7 @@ public class LoanDataManager implements DataManager {
     			Loan loan = new Loan (patron, book, startDate, dueDate);
     			book.setLoan(loan);
     			patron.addBook(book);
-    			
+    			patron.addLoanHistory(loan);
     			
     			}
     			
