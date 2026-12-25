@@ -1,3 +1,4 @@
+
 package bcu.Sun04.librarysystem.model;
 
 import java.util.*;
@@ -55,13 +56,21 @@ public class Library {
     	}
     	patrons.put(patron.getId(), patron);
     }
+    /**
+     * Soft deletes a book by marking it as deleted and removing it visibly instead of removing it from the library
+     * 
+     * A book can not be deleted if it is currently on loan
+     * @param id the ID of the book to delete
+     * @throws LibraryException if the book does not exist, is already deleted or is currently on loan
+     */
     
     
-    public void deleteBook(int id) throws LibraryException{   //7.4 - fizzah (21 december)
+    
+    public void deleteBook(int id) throws LibraryException{   //7.1 - ibraheim 20th dec - review - fizzah (21 december)
     		Book book = getBookByID(id);
     		
     		if (book.isDeleted()) {
-    			throw new LibraryException("The book has aready been delted.");
+    			throw new LibraryException("The book has aready been deleted.");
     		}
     		
     		if (book.isOnLoan()) {
@@ -71,14 +80,26 @@ public class Library {
     		book.setDeleted(true);
     }
     
-    public void deletePatron(int id) throws LibraryException{    //7.4 fizzah (21 december)
+    /**
+     * Soft deletes a patron from the library by marking them as deleted and hiding it when viewing it in GUI
+     * A patron cannot be deleted if they have books on loan
+     * 
+     * @param id the ID of the patron to delete
+     * @throws LibraryException if the patron doesnt exist, is already deleted or has books on loan
+     */
+    
+    
+    public void deletePatron(int id) throws LibraryException{    //7.2 - ibraheim 20th dec - review fizzah (21 december)
     		Patron patron = getPatronByID(id);
     		
-    		if (!patron.getBooks().isEmpty()) {
-    			throw new LibraryException(
-    					"You cannot delete a patron who currently has borrowed a book");
+    		if (patron.isDeleted()) {
+    			throw new LibraryException("The book as already been deleted");
     		}
-    		patrons.remove(id);
+    		
+    		if (!patron.getBooks().isEmpty()) {
+    			throw new LibraryException("You cannot delete a patron who currently has borrowed a book");
+    		}
+    		patron.setDeleted(true);
     }
 }
  

@@ -10,15 +10,36 @@ public class DeletePatron implements Command{
 
 	private final int patronId;
 	
+	/**
+	 * Creates a delete patron command for a specified patron
+	 * 
+	 * @param patronId the ID of the patron that needs deleting 
+	 */
+	
 	public DeletePatron(int patronId) {
 		this.patronId = patronId;
 		
 	}
 	
+	/**
+	 * Checks whether this command modifies the library data
+	 * 
+	 * @return true because deleting a patron modifies librarry data
+	 */
+	
 	@Override
 	public boolean modifiesData() {
 		return true;
 	}
+	
+	/**
+	 * Executed the soft deletion of the specified patron.
+	 * The patron cannot be deleted if they have books on loan
+	 * 
+	 * @param library the library containing the patron
+	 * @param currentDate the current date
+	 * @throws LibraryException if the patron does not exist, is already deleted or has books on a loan
+	 */
 	
 	@Override
 	public void execute(Library library, LocalDate currentDate) throws LibraryException {

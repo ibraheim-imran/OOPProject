@@ -107,9 +107,20 @@ public class Patron {
     	
     }
     
+    /**
+     * Checks whether the patron has been marked as deleted or not
+     * @return true if the patron is deleted otherwise return false
+     */
+    
     public boolean isDeleted() {
     	return deleted;
     }
+    
+    /**
+     * Set the deleted status of a patron
+     * 
+     * @param deleted is true if a patron is marked as deleted else false
+     */
     
     public void setDeleted(boolean deleted) {
     	this.deleted = deleted;

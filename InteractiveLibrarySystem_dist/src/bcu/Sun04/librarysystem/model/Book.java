@@ -111,9 +111,20 @@ public class Book {
         loan = null;
     }
 
+    /**
+     * Checks whether the book as been marked as deleted or not
+     * 
+     * @return true if a book is deleted otherwise return false
+     */
+    
     public boolean isDeleted() {
     	return deleted;
     }
+    
+    /**
+     * Sets the deleted status of a book
+     * @param deleted true to mark the book as deleted or false if not deleted
+     */
     
     public void setDeleted(boolean deleted) {
     	this.deleted = deleted;
