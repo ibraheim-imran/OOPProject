@@ -1,6 +1,7 @@
 
 package bcu.Sun04.librarysystem.model;
 
+import java.time.LocalDate;
 import java.util.*;
 
 import bcu.Sun04.librarysystem.main.LibraryException;
@@ -101,5 +102,29 @@ public class Library {
     		}
     		patron.setDeleted(true);
     }
+    
+    
+    public void issueBook(int bookId, int patronId) throws LibraryException{    // 8.2 fizzah 28 december) 
+    	
+    	Book book = getBookByID(bookId);
+    	Patron patron = getPatronByID(patronId);
+    	
+    	if (book.isDeleted()) {
+    		throw new LibraryException("This book has been deleted");
+    	}
+    	
+    	if (patron.isDeleted()) {
+    		throw new LibraryException("This patron has been deleted");
+    	}
+    	
+    	LocalDate dueDate = LocalDate.now().plusDays(loanPeriod);
+    	patron.borrowBook(book, dueDate);
+    	
+    	
+    }
+    
+    
+    
+    
 }
  

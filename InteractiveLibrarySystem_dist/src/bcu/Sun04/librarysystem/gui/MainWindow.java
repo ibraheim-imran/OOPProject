@@ -178,11 +178,48 @@ public class MainWindow extends JFrame implements ActionListener {
         			JOptionPane.showMessageDialog(
         					this, ex.getMessage());
         		}
-        				
+        				 
         		
         				
             
-        } else if (ae.getSource() == booksIssue) {
+        } else if (ae.getSource() == booksIssue) {    // 8.2 fizzah (28 december)
+        	
+        	String bookInput = JOptionPane.showInputDialog(
+        			this, "Enter a book  id: "
+        			);
+        	
+        	if (bookInput == null) { 
+        		return;
+        	}
+        	
+        	String patronInput = JOptionPane.showInputDialog(
+        			this, "Enter a patron id: "
+        			);
+        	
+        	if (patronInput == null) {
+        		return;
+        	}
+        	
+        	try {
+        		int bookId = Integer.parseInt(bookInput.trim());
+        		int patronId = Integer.parseInt(patronInput.trim());
+        		library.issueBook(bookId, patronId);
+        		JOptionPane.showMessageDialog(
+        				this, "The book was issued sucessfully"
+        				);
+        		displayBooks();
+        		
+        		
+        	} catch (NumberFormatException ex){
+        		JOptionPane.showMessageDialog(
+        				this, " Please enter valid IDs"
+        				);
+        		
+        	} catch (LibraryException ex) {
+        		JOptionPane.showMessageDialog(
+        				this, ex.getMessage()
+        				);
+        	}
             
             
         } else if (ae.getSource() == booksReturn) {
@@ -238,15 +275,16 @@ public class MainWindow extends JFrame implements ActionListener {
         	}
         }
         // headers for the table
-        String[] columns = new String[]{"Title", "Author", "Pub Date", "Status"};
+        String[] columns = new String[]{"ID", "Title", "Author", "Pub Date", "Status"};
 
-        Object[][] data = new Object[booksList.size()][6];
+        Object[][] data = new Object[booksList.size()][5];
         for (int i = 0; i < booksList.size(); i++) {
             Book book = booksList.get(i);
-            data[i][0] = book.getTitle();
-            data[i][1] = book.getAuthor();
-            data[i][2] = book.getPublicationYear();
-            data[i][3] = book.getStatus();
+            data[i][0] = book.getId();
+            data[i][1] = book.getTitle();
+            data[i][2] = book.getAuthor();
+            data[i][3] = book.getPublicationYear();
+            data[i][4] = book.getStatus();
    
         }
         JTable table = new JTable(data, columns) {
@@ -292,7 +330,13 @@ public class MainWindow extends JFrame implements ActionListener {
 
     //implementation Henry 10th December 6.2
     public void displayPatrons() {
-    	List<Patron> patronsList = library.getPatrons();
+    		List<Patron> patronsList = new ArrayList<>();
+    
+    			for (Patron patron : library.getPatrons()) {
+    				if (!patron.isDeleted()) {
+    					patronsList.add(patron);
+    				}
+    			}
         // headers for the table
         String[] columns = new String[]{"Name", "Phone", "Loaned Books", "Id"};
 
