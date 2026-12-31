@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"bcu.Sun04.librarysystem.commands"},{"l":"bcu.Sun04.librarysystem.data"},{"l":"bcu.Sun04.librarysystem.gui"},{"l":"bcu.Sun04.librarysystem.main"},{"l":"bcu.Sun04.librarysystem.model"}];updateSearchResults();
